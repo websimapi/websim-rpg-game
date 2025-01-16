@@ -23,8 +23,10 @@ body {
   height: 100%;
   position: relative;
   overflow: hidden;
-  background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="#111"/><rect x="0" y="0" width="10" height="10" fill="#555"/><rect x="20" y="20" width="10" height="10" fill="#555"/><rect x="40" y="0" width="10" height="10" fill="#555"/><rect x="60" y="20" width="10" height="10" fill="#555"/><rect x="80" y="0" width="10" height="10" fill="#555"/><rect x="20" y="40" width="10" height="10" fill="#555"/><rect x="0" y="60" width="10" height="10" fill="#555"/><rect x="80" y="60" width="10" height="10" fill="#555"/><rect x="20" y="80" width="10" height="10" fill="#555"/><rect x="40" y="80" width="10" height="10" fill="#555"/><rect x="60" y="80" width="10" height="10" fill="#555"/><rect x="80" y="80" width="10" height="10" fill="#555"/></svg>') repeat;
-  background-size: 20px 20px;
+  background: none;
+  display: grid;
+  grid-template-columns: repeat(40, 20px);
+  grid-template-rows: repeat(30, 20px);
 }
 
 #inventory-area {
@@ -65,13 +67,28 @@ body {
   margin: 0;
 }
 
-#time-display {
-    position: absolute;
-    top: 10px;
-    right: 10px;
-    font-size: 1em;
-    z-index: 12;
-    background-color: rgba(0, 0, 0, 0.7);
-    padding: 5px;
-    border-radius: 5px;
+button {
+  background-color: #555;
+  color: #eee;
+  border: none;
+  padding: 10px 20px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+  margin: 5px;
+}
+
+button:hover {
+  background-color: #777;
+}
+
+.grass-tile {
+    background-color: green;
+    width: 20px;
+    height: 20px;
+}
+
+.water-tile {
+    background-color: blue;
+     width: 20px;
+    height: 20px;
 }
