@@ -3,6 +3,7 @@ import { Character } from './character.js';
 const textArea = document.getElementById('game-text');
 const actionButtons = document.getElementById('action-buttons');
 const characterArea = document.getElementById('character-area');
+const inventoryArea = document.getElementById('inventory-area');
 
 let player;
 let currentScene;
@@ -35,6 +36,16 @@ function displayCharacter() {
     characterArea.innerHTML = player.getCharacterSVG();
 }
 
+function updateInventoryDisplay() {
+    inventoryArea.innerHTML = "<h3>Inventory</h3>";
+    player.inventory.forEach(item => {
+      const itemDiv = document.createElement('div');
+        itemDiv.textContent = item;
+        itemDiv.setAttribute('aria-label', 'inventory item: ' + item);
+        inventoryArea.appendChild(itemDiv);
+    });
+}
+
 function setScene(scene) {
     currentScene = scene;
     updateText(currentScene.text);
@@ -47,6 +58,7 @@ function setScene(scene) {
 function startGame() {
   player = createCharacter("Hero", "Warrior");
   displayCharacter();
+  updateInventoryDisplay();
   const crossroads = {
       text: `You are ${player.name}, a brave ${player.characterClass}. You stand at a crossroads.`,
       options: [
@@ -65,15 +77,17 @@ function handleChoice(choice) {
               text: "You venture down a dark path...",
               options: [
                 { text: "Go deeper", action: "deeper" },
-                { text: "Go back", action: "start" }
+                { text: "Go back", action: "crossroads" }
               ]
           };
           break;
       case "right":
+        player.addToInventory("Shiny Coin");
+        updateInventoryDisplay();
         nextScene = {
             text: "You find a hidden treasure!",
               options: [
-                 {text: "Start over", action: "start"}
+                 {text: "Continue", action: "crossroads"}
               ]
           };
           break;
@@ -82,21 +96,29 @@ function handleChoice(choice) {
               text: "You encounter a beast!",
               options: [
                  {text: "Fight", action: "fight"},
-                 {text: "Run", action: "start"}
+                 {text: "Run", action: "crossroads"}
               ]
             };
             break;
        case "fight":
+            player.addToInventory("Beast Hide");
+           updateInventoryDisplay();
             nextScene = {
                 text: "You slay the beast! You are victorious!",
                 options: [
-                    {text: "Start over", action: "start"}
+                    {text: "Continue", action: "crossroads"}
                 ]
             };
             break;
-      case "start":
-        startGame();
-        return;
+        case "crossroads":
+            nextScene = {
+                text: `You are at the crossroads.`,
+                options: [
+                    { text: "Go left", action: "left" },
+                    { text: "Go right", action: "right" }
+                ]
+            };
+          break;
       default:
         console.error("Unknown choice: ", choice);
         return;
