@@ -28,9 +28,9 @@ body {
   position: relative;
   overflow: hidden;
   background: none;
-  display: grid;
+  /*display: grid;
   grid-template-columns: repeat(40, 1fr);
-  grid-template-rows: repeat(30, 1fr);
+  grid-template-rows: repeat(30, 1fr);*/
 }
 
 #inventory-area {
@@ -68,19 +68,6 @@ body {
   margin: 0;
 }
 
-button {
-  background-color: #555;
-  color: #eee;
-  border: none;
-  padding: 10px 20px;
-  cursor: pointer;
-  transition: background-color 0.3s;
-  margin: 5px;
-}
-
-button:hover {
-  background-color: #777;
-}
 
 .grass-tile {
     background-color: green;

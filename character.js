@@ -3,8 +3,8 @@ export class Character {
     this.name = name;
     this.characterClass = characterClass;
     this.inventory = [];
-    this.x = 20;
-    this.y = 15;
+    this.x = 0;
+    this.y = 0;
     this.targetX = this.x;
     this.targetY = this.y;
     this.speed = 0.1;
