@@ -7,7 +7,7 @@ export class Character {
     this.y = 15;
     this.targetX = this.x;
     this.targetY = this.y;
-    this.speed = 0.1; // Adjust for desired movement speed
+    this.speed = 0.1;
   }
 
   getCharacterSVG() {

@@ -74,6 +74,7 @@ function movePlayer(x, y) {
 function gameLoop() {
   player.update();
   displayCharacter();
+  centerCamera();
   requestAnimationFrame(gameLoop);
 }
 
@@ -116,6 +117,17 @@ function handleTileInteraction(x, y) {
         }
     }
     updateText(newText);
+}
+
+function centerCamera() {
+    const rect = gameScreen.getBoundingClientRect();
+    const tileWidth = rect.width / mapWidth;
+    const tileHeight = rect.height / mapHeight;
+    const centerX = rect.width / 2;
+    const centerY = rect.height / 2;
+    const characterX = player.x * tileWidth;
+    const characterY = player.y * tileHeight;
+    characterArea.style.transform = `translate(${(centerX - characterX)}px, ${(centerY - characterY)}px)`;
 }
 
 gameScreen.addEventListener('click', handleMapClick);
