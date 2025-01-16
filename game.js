@@ -12,8 +12,11 @@ function createCharacter(name, characterClass) {
 }
 
 function updateText(text) {
-  textArea.innerHTML = text;
+    // Use aria-live to announce text changes to screen readers
+    textArea.setAttribute('aria-live', 'polite');
+    textArea.innerHTML = text;
 }
+
 
 function clearButtons() {
   actionButtons.innerHTML = '';
@@ -22,6 +25,8 @@ function clearButtons() {
 function createButton(text, action) {
   const button = document.createElement('button');
   button.textContent = text;
+    // Use aria-label to provide context for screen readers
+    button.setAttribute('aria-label', text);
   button.addEventListener('click', action);
   actionButtons.appendChild(button);
 }
