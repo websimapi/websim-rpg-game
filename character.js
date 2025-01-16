@@ -3,8 +3,8 @@ export class Character {
     this.name = name;
     this.characterClass = characterClass;
     this.inventory = [];
-    this.x = 5;
-    this.y = 5;
+    this.x = 20;
+    this.y = 15;
   }
 
   getCharacterSVG() {

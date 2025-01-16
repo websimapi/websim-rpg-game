@@ -23,8 +23,11 @@ function updateText(text) {
 
 function displayCharacter() {
   characterArea.innerHTML = player.getCharacterSVG();
-  characterArea.style.left = `${player.x * tileSize}px`;
-  characterArea.style.top = `${player.y * tileSize}px`;
+    const rect = gameScreen.getBoundingClientRect();
+    const tileWidth = rect.width / 40;
+    const tileHeight = rect.height / 30;
+  characterArea.style.left = `${player.x * tileWidth}px`;
+  characterArea.style.top = `${player.y * tileHeight}px`;
 }
 
 
@@ -53,8 +56,8 @@ function startGame() {
 
 function handleMapClick(event) {
   const rect = gameScreen.getBoundingClientRect();
-  const x = Math.floor((event.clientX - rect.left) / tileSize);
-  const y = Math.floor((event.clientY - rect.top) / tileSize);
+  const x = Math.floor((event.clientX - rect.left) / (rect.width / 40));
+  const y = Math.floor((event.clientY - rect.top) / (rect.height / 30));
 
   const dx = x - player.x;
   const dy = y - player.y;
