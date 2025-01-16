@@ -5,6 +5,7 @@ export class Character {
     this.inventory = [];
     this.x = 50;
     this.y = 50;
+    this.time = 0;
   }
 
   getCharacterSVG() {
@@ -24,5 +25,9 @@ export class Character {
   move(dx, dy) {
     this.x += dx;
     this.y += dy;
+  }
+
+  updateTime(time) {
+      this.time = time;
   }
 }

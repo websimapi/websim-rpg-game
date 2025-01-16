@@ -4,12 +4,16 @@ const textArea = document.getElementById('text-area');
 const characterArea = document.getElementById('character-area');
 const inventoryArea = document.getElementById('inventory-area');
 const gameScreen = document.getElementById('game-screen');
-
+const timeDisplay = document.createElement('div');
+timeDisplay.id = 'time-display';
+gameScreen.appendChild(timeDisplay);
 
 let player;
 let currentScene;
+let gameTime = 0;
 
 const tileSize = 20;
+const timeIncrement = 1;
 
 function createCharacter(name, characterClass) {
   const newCharacter = new Character(name, characterClass);
@@ -43,10 +47,15 @@ function setScene(scene) {
     updateText(currentScene.text);
 }
 
+function updateTimeDisplay() {
+    timeDisplay.textContent = `Time: ${player.time}`;
+}
+
 function startGame() {
   player = createCharacter("Hero", "Warrior");
   displayCharacter();
   updateInventoryDisplay();
+  updateTimeDisplay();
     setScene({ text: `You are ${player.name}, a brave ${player.characterClass}. Click on the map to explore.` });
 }
 
@@ -61,6 +70,7 @@ function handleMapClick(event) {
   if (Math.abs(dx) <= 1 && Math.abs(dy) <= 1) {
       if (dx !== 0 || dy !== 0) {
           movePlayer(dx, dy);
+          incrementTime();
       }
       handleTileInteraction(x, y);
     }
@@ -72,6 +82,12 @@ function handleMapClick(event) {
 function movePlayer(dx, dy) {
     player.move(dx, dy);
     displayCharacter();
+}
+
+function incrementTime() {
+    gameTime += timeIncrement;
+    player.updateTime(gameTime);
+    updateTimeDisplay();
 }
 
 function handleTileInteraction(x, y) {
