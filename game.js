@@ -10,6 +10,9 @@ let player;
 let currentScene;
 
 const tileSize = 20;
+const mapWidth = 40;
+const mapHeight = 30;
+
 
 function createCharacter(name, characterClass) {
   const newCharacter = new Character(name, characterClass);
@@ -22,12 +25,12 @@ function updateText(text) {
 }
 
 function displayCharacter() {
-  characterArea.innerHTML = player.getCharacterSVG();
+    characterArea.innerHTML = player.getCharacterSVG();
     const rect = gameScreen.getBoundingClientRect();
-    const tileWidth = rect.width / 40;
-    const tileHeight = rect.height / 30;
-  characterArea.style.left = `${player.x * tileWidth}px`;
-  characterArea.style.top = `${player.y * tileHeight}px`;
+    const tileWidth = rect.width / mapWidth;
+    const tileHeight = rect.height / mapHeight;
+    characterArea.style.left = `${player.x * tileWidth}px`;
+    characterArea.style.top = `${player.y * tileHeight}px`;
 }
 
 
@@ -52,36 +55,32 @@ function startGame() {
   updateInventoryDisplay();
   generateMap();
     setScene({ text: `You are ${player.name}, a brave ${player.characterClass}. Click on the map to explore.` });
+    gameLoop();
 }
 
 function handleMapClick(event) {
-  const rect = gameScreen.getBoundingClientRect();
-  const x = Math.floor((event.clientX - rect.left) / (rect.width / 40));
-  const y = Math.floor((event.clientY - rect.top) / (rect.height / 30));
-
-  const dx = x - player.x;
-  const dy = y - player.y;
-
-  if (Math.abs(dx) <= 1 && Math.abs(dy) <= 1) {
-      if (dx !== 0 || dy !== 0) {
-          movePlayer(dx, dy);
-      }
-      handleTileInteraction(x, y);
-    }
-    else {
-      updateText("That space is too far away")
-    }
+    const rect = gameScreen.getBoundingClientRect();
+    const x = Math.floor((event.clientX - rect.left) / (rect.width / mapWidth));
+    const y = Math.floor((event.clientY - rect.top) / (rect.height / mapHeight));
+    movePlayer(x,y);
+    handleTileInteraction(x, y);
 }
 
-function movePlayer(dx, dy) {
-    player.move(dx, dy);
-    displayCharacter();
+
+function movePlayer(x, y) {
+    player.moveTo(x, y);
+}
+
+function gameLoop() {
+  player.update();
+  displayCharacter();
+  requestAnimationFrame(gameLoop);
 }
 
 
 function generateMap() {
-  for (let y = 0; y < 30; y++) {
-    for (let x = 0; x < 40; x++) {
+  for (let y = 0; y < mapHeight; y++) {
+    for (let x = 0; x < mapWidth; x++) {
       const tile = document.createElement('div');
       if (y < 3 || y > 27 || x < 3 || x > 37) {
           tile.classList.add('water-tile');

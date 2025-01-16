@@ -5,6 +5,9 @@ export class Character {
     this.inventory = [];
     this.x = 20;
     this.y = 15;
+    this.targetX = this.x;
+    this.targetY = this.y;
+    this.speed = 0.1; // Adjust for desired movement speed
   }
 
   getCharacterSVG() {
@@ -21,8 +24,24 @@ export class Character {
       this.inventory.push(item);
   }
 
-  move(dx, dy) {
-    this.x += dx;
-    this.y += dy;
-  }
+    update() {
+        if (this.x !== this.targetX || this.y !== this.targetY) {
+            const dx = this.targetX - this.x;
+            const dy = this.targetY - this.y;
+            const distance = Math.sqrt(dx * dx + dy * dy);
+
+            if (distance > this.speed) {
+                this.x += dx * this.speed / distance;
+                this.y += dy * this.speed / distance;
+             } else {
+                this.x = this.targetX;
+                this.y = this.targetY;
+             }
+        }
+    }
+
+    moveTo(x, y) {
+      this.targetX = x;
+      this.targetY = y;
+    }
 }
