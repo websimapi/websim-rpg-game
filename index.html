@@ -7,15 +7,11 @@
 </head>
 <body>
   <div id="game-container">
-    <div id="game-screen">
-      <div id="inventory-area" role="region" aria-label="Inventory"></div>
-      <div id="character-area" aria-live="polite"></div>
-      <div id="ui-area">
-        <div id="text-area" role="region" aria-live="polite">
-          <p id="game-text"></p>
+    <div id="game-screen" role="region" aria-label="Game Map">
+        <div id="inventory-area" role="region" aria-label="Inventory"></div>
+        <div id="character-area" aria-live="polite"></div>
+         <div id="text-area" role="region" aria-live="polite">
         </div>
-        <div id="action-buttons"></div>
-      </div>
     </div>
   </div>
   <script type="module" src="game.js"></script>

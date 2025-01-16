@@ -3,10 +3,12 @@ export class Character {
     this.name = name;
     this.characterClass = characterClass;
     this.inventory = [];
+    this.x = 50;
+    this.y = 50;
   }
 
   getCharacterSVG() {
-    return `<svg width="200" height="200" viewBox="0 0 100 100" aria-label="${this.characterClass} Character">
+    return `<svg width="40" height="40" viewBox="0 0 100 100" aria-label="${this.characterClass} Character" style="transform: translate(-50%, -50%);">
     <circle cx="50" cy="50" r="40" fill="lightgrey"/>
     <circle cx="40" cy="40" r="5" fill="black"/>
     <circle cx="60" cy="40" r="5" fill="black"/>
@@ -17,5 +19,10 @@ export class Character {
 
   addToInventory(item) {
       this.inventory.push(item);
+  }
+
+  move(dx, dy) {
+    this.x += dx;
+    this.y += dy;
   }
 }

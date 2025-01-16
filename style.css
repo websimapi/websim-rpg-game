@@ -15,55 +15,56 @@ body {
   border: 2px solid #555;
   background-color: #222;
   display: flex;
+  overflow: hidden;
 }
 
 #game-screen {
   width: 100%;
   height: 100%;
-  display: grid;
-  grid-template-columns: 1fr 2fr;
-  grid-template-rows: 1fr;
+  position: relative;
+  overflow: hidden;
+  background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="#111"/><rect x="0" y="0" width="10" height="10" fill="#555"/><rect x="20" y="20" width="10" height="10" fill="#555"/><rect x="40" y="0" width="10" height="10" fill="#555"/><rect x="60" y="20" width="10" height="10" fill="#555"/><rect x="80" y="0" width="10" height="10" fill="#555"/><rect x="20" y="40" width="10" height="10" fill="#555"/><rect x="0" y="60" width="10" height="10" fill="#555"/><rect x="80" y="60" width="10" height="10" fill="#555"/><rect x="20" y="80" width="10" height="10" fill="#555"/><rect x="40" y="80" width="10" height="10" fill="#555"/><rect x="60" y="80" width="10" height="10" fill="#555"/><rect x="80" y="80" width="10" height="10" fill="#555"/></svg>') repeat;
+  background-size: 20px 20px;
 }
-
 
 #inventory-area {
-    background-color: #1a1a1a;
-    padding: 10px;
-    border-right: 1px solid #555;
-    display: flex;
-    flex-direction: column;
-    overflow-y: auto;
-}
-
-
-#character-area {
-    background-color: #444;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-#ui-area {
+  background-color: #1a1a1a;
   padding: 10px;
+  border-right: 1px solid #555;
   display: flex;
   flex-direction: column;
+  overflow-y: auto;
+  width: 200px;
+  position: relative;
+}
+
+#character-area {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+  pointer-events: none;
 }
 
 #text-area {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: calc(100% - 200px);
   background-color: #1a1a1a;
   padding: 10px;
-  border: 1px solid #555;
-  height: 70%;
+  border-top: 1px solid #555;
+  height: 20%;
   overflow-y: auto;
   color: #eee;
+  z-index: 11;
 }
 
-#action-buttons {
-    height: 30%;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-around;
+#text-area p {
+  margin: 0;
 }
+
 button {
   background-color: #555;
   color: #eee;

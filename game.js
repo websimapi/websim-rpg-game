@@ -1,12 +1,15 @@
 import { Character } from './character.js';
 
-const textArea = document.getElementById('game-text');
-const actionButtons = document.getElementById('action-buttons');
+const textArea = document.getElementById('text-area');
 const characterArea = document.getElementById('character-area');
 const inventoryArea = document.getElementById('inventory-area');
+const gameScreen = document.getElementById('game-screen');
+
 
 let player;
 let currentScene;
+
+const tileSize = 20;
 
 function createCharacter(name, characterClass) {
   const newCharacter = new Character(name, characterClass);
@@ -14,27 +17,16 @@ function createCharacter(name, characterClass) {
 }
 
 function updateText(text) {
-    // Use aria-live to announce text changes to screen readers
     textArea.setAttribute('aria-live', 'polite');
-    textArea.innerHTML = text;
-}
-
-function clearButtons() {
-  actionButtons.innerHTML = '';
-}
-
-function createButton(text, action) {
-  const button = document.createElement('button');
-  button.textContent = text;
-    // Use aria-label to provide context for screen readers
-    button.setAttribute('aria-label', text);
-  button.addEventListener('click', () => handleChoice(action)); 
-  actionButtons.appendChild(button);
+    textArea.innerHTML = `<p>${text}</p>`;
 }
 
 function displayCharacter() {
-    characterArea.innerHTML = player.getCharacterSVG();
+  characterArea.innerHTML = player.getCharacterSVG();
+  characterArea.style.left = `${player.x * tileSize}px`;
+  characterArea.style.top = `${player.y * tileSize}px`;
 }
+
 
 function updateInventoryDisplay() {
     inventoryArea.innerHTML = "<h3>Inventory</h3>";
@@ -49,83 +41,62 @@ function updateInventoryDisplay() {
 function setScene(scene) {
     currentScene = scene;
     updateText(currentScene.text);
-    clearButtons();
-    currentScene.options.forEach(option => {
-        createButton(option.text, option.action);
-    });
 }
 
 function startGame() {
   player = createCharacter("Hero", "Warrior");
   displayCharacter();
   updateInventoryDisplay();
-  const crossroads = {
-      text: `You are ${player.name}, a brave ${player.characterClass}. You stand at a crossroads.`,
-      options: [
-          { text: "Go left", action: "left" },
-          { text: "Go right", action: "right" }
-      ]
-  };
-  setScene(crossroads);
+    setScene({ text: `You are ${player.name}, a brave ${player.characterClass}. Click on the map to explore.` });
 }
 
-function handleChoice(choice) {
-    let nextScene = null;
-    switch(choice){
-      case "left":
-          nextScene = {
-              text: "You venture down a dark path...",
-              options: [
-                { text: "Go deeper", action: "deeper" },
-                { text: "Go back", action: "crossroads" }
-              ]
-          };
-          break;
-      case "right":
-        player.addToInventory("Shiny Coin");
-        updateInventoryDisplay();
-        nextScene = {
-            text: "You find a hidden treasure!",
-              options: [
-                 {text: "Continue", action: "crossroads"}
-              ]
-          };
-          break;
-       case "deeper":
-           nextScene = {
-              text: "You encounter a beast!",
-              options: [
-                 {text: "Fight", action: "fight"},
-                 {text: "Run", action: "crossroads"}
-              ]
-            };
-            break;
-       case "fight":
+function handleMapClick(event) {
+  const rect = gameScreen.getBoundingClientRect();
+  const x = Math.floor((event.clientX - rect.left) / tileSize);
+  const y = Math.floor((event.clientY - rect.top) / tileSize);
+
+  const dx = x - player.x;
+  const dy = y - player.y;
+
+  if (Math.abs(dx) <= 1 && Math.abs(dy) <= 1) {
+      if (dx !== 0 || dy !== 0) {
+          movePlayer(dx, dy);
+      }
+      handleTileInteraction(x, y);
+    }
+    else {
+      updateText("That space is too far away")
+    }
+}
+
+function movePlayer(dx, dy) {
+    player.move(dx, dy);
+    displayCharacter();
+}
+
+function handleTileInteraction(x, y) {
+    let newText = "You explore the area.";
+    if(x === 5 && y === 5) {
+        if(!player.inventory.includes("Shiny Coin")) {
+            newText = "You found a shiny coin!";
+            player.addToInventory("Shiny Coin");
+            updateInventoryDisplay();
+        }
+        else {
+            newText = "There is nothing here"
+        }
+    }
+     if(x === 10 && y === 10) {
+        if(!player.inventory.includes("Beast Hide")) {
+            newText = "You see a beast. you defeat it and claim the hide";
             player.addToInventory("Beast Hide");
-           updateInventoryDisplay();
-            nextScene = {
-                text: "You slay the beast! You are victorious!",
-                options: [
-                    {text: "Continue", action: "crossroads"}
-                ]
-            };
-            break;
-        case "crossroads":
-            nextScene = {
-                text: `You are at the crossroads.`,
-                options: [
-                    { text: "Go left", action: "left" },
-                    { text: "Go right", action: "right" }
-                ]
-            };
-          break;
-      default:
-        console.error("Unknown choice: ", choice);
-        return;
+            updateInventoryDisplay();
+        } else {
+            newText = "There is nothing here";
+        }
     }
-    if (nextScene) {
-        setScene(nextScene);
-    }
+    updateText(newText);
 }
 
+gameScreen.addEventListener('click', handleMapClick);
 startGame();
