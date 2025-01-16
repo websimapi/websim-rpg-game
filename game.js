@@ -27,7 +27,7 @@ function createButton(text, action) {
   button.textContent = text;
     // Use aria-label to provide context for screen readers
     button.setAttribute('aria-label', text);
-  button.addEventListener('click', action);
+  button.addEventListener('click', () => handleChoice(action)); 
   actionButtons.appendChild(button);
 }
 
@@ -40,7 +40,7 @@ function setScene(scene) {
     updateText(currentScene.text);
     clearButtons();
     currentScene.options.forEach(option => {
-        createButton(option.text, () => handleChoice(option.action));
+        createButton(option.text, option.action);
     });
 }
 
@@ -58,43 +58,52 @@ function startGame() {
 }
 
 function handleChoice(choice) {
-  if (choice === "left") {
-      const darkPath = {
-        text: "You venture down a dark path...",
-        options: [
-          { text: "Go deeper", action: "deeper" },
-          { text: "Go back", action: "start" }
-        ]
-      };
-      setScene(darkPath);
-  } else if (choice === "right") {
-      const treasure = {
-        text: "You find a hidden treasure!",
-          options: [
-             {text: "Start over", action: "start"}
-          ]
-      };
-      setScene(treasure);
-  } else if(choice === "deeper") {
-      const beast = {
-          text: "You encounter a beast!",
-          options: [
-             {text: "Fight", action: "fight"},
-             {text: "Run", action: "start"}
-          ]
-      };
-      setScene(beast);
-  } else if(choice === "fight") {
-      const victory = {
-        text: "You slay the beast! You are victorious!",
-        options: [
-          {text: "Start over", action: "start"}
-        ]
-      };
-    setScene(victory);
-  } else if (choice === "start"){
-      startGame();
-  }
+    let nextScene = null;
+    switch(choice){
+      case "left":
+          nextScene = {
+              text: "You venture down a dark path...",
+              options: [
+                { text: "Go deeper", action: "deeper" },
+                { text: "Go back", action: "start" }
+              ]
+          };
+          break;
+      case "right":
+        nextScene = {
+            text: "You find a hidden treasure!",
+              options: [
+                 {text: "Start over", action: "start"}
+              ]
+          };
+          break;
+       case "deeper":
+           nextScene = {
+              text: "You encounter a beast!",
+              options: [
+                 {text: "Fight", action: "fight"},
+                 {text: "Run", action: "start"}
+              ]
+            };
+            break;
+       case "fight":
+            nextScene = {
+                text: "You slay the beast! You are victorious!",
+                options: [
+                    {text: "Start over", action: "start"}
+                ]
+            };
+            break;
+      case "start":
+        startGame();
+        return;
+      default:
+        console.error("Unknown choice: ", choice);
+        return;
+    }
+    if (nextScene) {
+        setScene(nextScene);
+    }
 }
 
 startGame();
